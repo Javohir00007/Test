@@ -1,0 +1,12 @@
+# Voice AI pipeline — Pipecat real-time framework
+# Pipecat barg-in (gapni bo'lish), VAD, oqim STT/LLM/TTS ni boshqaradi.
+pipecat-ai[anthropic,azure,deepgram,elevenlabs,silero,webrtc]>=0.0.60
+
+# Telefoniya webhook va WebSocket server
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-dotenv>=1.0
+loguru>=0.7
+
+# Twilio yordamchi (TwiML, qo'ng'iroqni boshqarish)
+twilio>=9.0

@@ -1,0 +1,5 @@
+cyberghost.com
+cyberghost.app
+*.cyberghostvpn.com
+*.cyberghost.com
+api.cyberghostvpn.com

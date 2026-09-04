@@ -1,0 +1,3 @@
+# Xom extension paketlari va ochilgan manba — repoga kirmaydi (faqat audit hisoboti saqlanadi)
+*.crx
+*.src/

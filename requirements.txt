@@ -7,6 +7,8 @@ fastapi>=0.110
 uvicorn[standard]>=0.29
 python-dotenv>=1.0
 loguru>=0.7
+# /twiml form (Twilio webhook) ni ishonchli o'qish uchun
+python-multipart>=0.0.9
 
 # Twilio yordamchi (TwiML, qo'ng'iroqni boshqarish)
 twilio>=9.0

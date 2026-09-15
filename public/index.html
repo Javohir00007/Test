@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browser Metadata Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f6f8;
+    color: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 32px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+  .loader-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 160px;
+  }
+  .spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #e0e4e8;
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .results {
+    display: none;
+    text-align: left;
+  }
+  .results.visible { display: block; }
+  .metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+  }
+  .metric:last-child { border-bottom: none; }
+  .metric .label { color: #666; }
+  .metric .value { font-weight: 600; }
+  .note {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #888;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>What Your Browser Shares</h1>
+
+  <div class="loader-wrap" id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="results" id="results">
+    <div class="metric"><span class="label">Operating System</span><span class="value" id="os-value">—</span></div>
+    <div class="metric"><span class="label">Browser</span><span class="value" id="browser-value">—</span></div>
+    <div class="metric"><span class="label">Language</span><span class="value" id="lang-value">—</span></div>
+    <div class="metric"><span class="label">Local Time</span><span class="value" id="time-value">—</span></div>
+    <p class="note">
+      This information comes from your own browser's <code>navigator</code> object
+      and is displayed only to you, in this page. Nothing is sent to a server.
+    </p>
+  </div>
+</div>
+
+<script>
+  function parseOS(ua) {
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS X/i.test(ua)) return "macOS";
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iOS/i.test(ua)) return "iOS";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unknown";
+  }
+
+  function parseBrowser(ua) {
+    if (/Edg\//.test(ua)) return "Microsoft Edge";
+    if (/OPR\//.test(ua)) return "Opera";
+    if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) return "Chrome";
+    if (/Firefox\//.test(ua)) return "Firefox";
+    if (/Safari\//.test(ua) && !/Chrome/.test(ua)) return "Safari";
+    return "Unknown";
+  }
+
+  function showResults() {
+    const ua = navigator.userAgent;
+
+    document.getElementById("os-value").textContent = parseOS(ua);
+    document.getElementById("browser-value").textContent = parseBrowser(ua);
+    document.getElementById("lang-value").textContent = navigator.language || "Unknown";
+    document.getElementById("time-value").textContent = new Date().toLocaleString();
+
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("results").classList.add("visible");
+  }
+
+  setTimeout(showResults, 3000);
+</script>
+
+</body>
+</html>

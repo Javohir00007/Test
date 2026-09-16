@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Security Awareness Lab</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --warn-bg: #422006;
+      --warn-border: #f59e0b;
+      --warn-text: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 22px; margin: 0 0 20px; }
+    /* "3-second placeholder animation" — pure CSS, no external media file. */
+    .player {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: linear-gradient(120deg, #1e3a8a, #0ea5e9, #1e3a8a);
+      background-size: 200% 200%;
+      animation: pan 3s ease-in-out forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @keyframes pan {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .player .play {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .player .play::after {
+      content: ""; border-style: solid;
+      border-width: 12px 0 12px 20px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 4px;
+    }
+    .status { margin-top: 16px; font-size: 14px; color: var(--muted); min-height: 20px; }
+    .warn {
+      margin-top: 20px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      color: var(--warn-text);
+      display: none;
+    }
+    .warn h2 { margin: 0 0 10px; font-size: 16px; color: #fbbf24; }
+    .warn ul { margin: 10px 0 0; padding-left: 18px; }
+    .warn li { margin: 4px 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+    .warn .foot { margin-top: 14px; font-size: 13px; color: #fcd34d; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Corporate Media Portal</div>
+    <h1>Welcome — your clip is loading</h1>
+
+    <div class="player" role="img" aria-label="Promotional placeholder animation">
+      <div class="play"></div>
+    </div>
+
+    <p class="status" id="status">Loading media…</p>
+
+    <section class="warn" id="warnBox" aria-live="polite">
+      <h2>⚠️ Security Assessment</h2>
+      <p>
+        You opened an <strong>unverified link</strong>. In a real threat scenario,
+        a server automatically records the metadata your browser sends on
+        <em>every</em> request — no permission prompt, no clicking required:
+      </p>
+      <ul id="metaList"></ul>
+      <p class="foot">
+        None of this needed camera, microphone, or location access. Always verify
+        a link's source before opening it. Stay vigilant.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // Educational demo: after the 3-second placeholder "plays", ask the server
+    // what passive metadata it observed about THIS visitor, then show it to
+    // them transparently. Nothing is hidden and nothing intrusive is accessed.
+    (function () {
+      var statusEl = document.getElementById('status');
+      var warnBox = document.getElementById('warnBox');
+      var metaList = document.getElementById('metaList');
+
+      function row(label, value) {
+        var li = document.createElement('li');
+        li.textContent = label + ': ' + value;
+        return li;
+      }
+
+      function reveal(data) {
+        metaList.appendChild(row('IP address', data.ip));
+        metaList.appendChild(row('Operating system', data.os));
+        metaList.appendChild(row('Browser', data.browser));
+        metaList.appendChild(row('Language', data.language));
+        metaList.appendChild(row('User-Agent', data.userAgent));
+        statusEl.textContent = 'Assessment complete.';
+        warnBox.style.display = 'block';
+      }
+
+      function runCheck() {
+        fetch('/log-visit')
+          .then(function (r) { return r.json(); })
+          .then(reveal)
+          .catch(function (err) {
+            console.error('log-visit failed:', err);
+            statusEl.textContent = 'Could not complete the assessment.';
+          });
+      }
+
+      // Kick off the background check as the 3-second animation finishes.
+      setTimeout(runCheck, 3000);
+    })();
+  </script>
+</body>
+</html>

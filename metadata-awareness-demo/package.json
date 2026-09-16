@@ -1,0 +1,13 @@
+{
+  "name": "metadata-awareness-demo",
+  "version": "1.0.0",
+  "description": "Educational security-awareness demo: shows a visitor the passive HTTP metadata any web server receives. No camera, microphone, or geolocation.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "license": "MIT"
+}
